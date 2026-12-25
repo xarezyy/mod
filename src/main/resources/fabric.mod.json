@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "twohearts",
+  "version": "${version}",
+  "name": "Два сердца до Нового года",
+  "description": "Маленькие моменты для Саши и Лизы: объятия, поцелуй в носик, переноска на руках и какао.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.twohearts.TwoHearts"],
+    "client": ["com.twohearts.client.TwoHeartsClient"]
+  },
+  "mixins": ["twohearts.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
