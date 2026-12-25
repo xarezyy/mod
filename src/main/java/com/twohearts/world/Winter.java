@@ -8,6 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -28,12 +29,12 @@ public final class Winter {
         Registry.register(BuiltInRegistries.FEATURE, TwoHearts.id("festive_tree"), FESTIVE_TREE);
 
         BiomeModifications.create(TwoHearts.id("winter"))
-                .add(ModificationPhase.POST_PROCESSING, BiomeSelectors.foundInOverworld(), biome -> {
+                .add(ModificationPhase.POST_PROCESSING, BiomeSelectors.tag(BiomeTags.IS_OVERWORLD), biome -> {
                     biome.getWeather().setPrecipitation(true);
                     biome.getWeather().setTemperature(0.0F);
                 });
 
-        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(),
+        BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
                 GenerationStep.Decoration.VEGETAL_DECORATION, FESTIVE_TREE_PLACED);
     }
 }

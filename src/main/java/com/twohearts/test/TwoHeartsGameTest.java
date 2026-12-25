@@ -29,7 +29,8 @@ public class TwoHeartsGameTest implements FabricGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void festiveTreeGrows(GameTestHelper helper) {
-        BlockPos ground = helper.absolutePos(new BlockPos(3, 1, 3));
+        // Высоко над тестовой клеткой: внутри неё ёлке тесно.
+        BlockPos ground = helper.absolutePos(new BlockPos(3, 1, 3)).above(30);
         helper.getLevel().setBlockAndUpdate(ground, Blocks.DIRT.defaultBlockState());
         BlockPos base = ground.above();
         boolean placed = Winter.FESTIVE_TREE.place(NoneFeatureConfiguration.INSTANCE, helper.getLevel(),
