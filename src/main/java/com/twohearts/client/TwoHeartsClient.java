@@ -2,11 +2,13 @@ package com.twohearts.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.twohearts.TwoHearts;
+import com.twohearts.blocks.ModBlocks;
 import com.twohearts.network.Network;
 import com.twohearts.romantic.Action;
 import com.twohearts.romantic.PoseState;
 import com.twohearts.romantic.SeatEntity;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -15,6 +17,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -24,12 +27,14 @@ public class TwoHeartsClient implements ClientModInitializer {
     private static KeyMapping menuKey;
     private static KeyMapping acceptKey;
     private static KeyMapping declineKey;
+    private static boolean menuWasDown;
 
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(TwoHearts.SEAT, NoopRenderer<SeatEntity>::new);
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.FESTIVE_STAR, RenderType.cutout());
 
-        menuKey = key("menu", GLFW.GLFW_KEY_H);
+        menuKey = key("wheel", GLFW.GLFW_KEY_X);
         acceptKey = key("accept", GLFW.GLFW_KEY_Y);
         declineKey = key("decline", GLFW.GLFW_KEY_N);
 
@@ -75,9 +80,11 @@ public class TwoHeartsClient implements ClientModInitializer {
 
     private static void tick(Minecraft client) {
         if (client.player == null || client.level == null) return;
-        while (menuKey.consumeClick()) {
-            if (client.screen == null) client.setScreen(new InteractionScreen());
-        }
+        // X в игре уже занята панелями инструментов, поэтому клавишу опрашиваем напрямую.
+        boolean down = client.screen == null && InputConstants.isKeyDown(client.getWindow().getWindow(),
+                KeyBindingHelper.getBoundKeyOf(menuKey).getValue());
+        if (down && !menuWasDown) client.setScreen(new RadialMenuScreen(menuKey));
+        menuWasDown = down;
         while (acceptKey.consumeClick()) ClientInvite.reply(true);
         while (declineKey.consumeClick()) ClientInvite.reply(false);
 

@@ -7,7 +7,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["com.twohearts.TwoHearts"],
-    "client": ["com.twohearts.client.TwoHeartsClient"]
+    "client": ["com.twohearts.client.TwoHeartsClient"],
+    "fabric-gametest": ["com.twohearts.test.TwoHeartsGameTest"]
   },
   "mixins": ["twohearts.mixins.json"],
   "depends": {

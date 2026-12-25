@@ -1,11 +1,13 @@
 package com.twohearts;
 
+import com.twohearts.blocks.ModBlocks;
 import com.twohearts.items.ModItems;
 import com.twohearts.items.ScarfWarmth;
 import com.twohearts.network.Network;
 import com.twohearts.romantic.HeartsCommands;
 import com.twohearts.romantic.InteractionManager;
 import com.twohearts.romantic.SeatEntity;
+import com.twohearts.world.Winter;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,6 +34,8 @@ public class TwoHearts implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.register();
+        ModBlocks.register();
+        Winter.register();
         Network.register();
         InteractionManager.register();
         HeartsCommands.register();

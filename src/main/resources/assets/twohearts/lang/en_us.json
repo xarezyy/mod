@@ -4,7 +4,15 @@
   "item.twohearts.hot_cocoa": "Hot Cocoa",
   "effect.twohearts.warmth": "Warmth Nearby",
   "category.twohearts": "Two Hearts",
-  "key.twohearts.menu": "Little Moments",
   "key.twohearts.accept": "Accept invitation",
-  "key.twohearts.decline": "Decline invitation"
+  "key.twohearts.decline": "Decline invitation",
+  "block.twohearts.garland_needles": "Garland Needles",
+  "block.twohearts.festive_star": "Festive Star",
+  "block.twohearts.red_gift": "Red Gift",
+  "block.twohearts.blue_gift": "Blue Gift",
+  "block.twohearts.green_gift": "Green Gift",
+  "block.twohearts.candy_cane_block": "Candy Cane Block",
+  "block.twohearts.festive_lamp": "Festive Lamp",
+  "itemGroup.twohearts.new_year": "New Year",
+  "key.twohearts.wheel": "Radial menu"
 }

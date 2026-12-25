@@ -4,7 +4,15 @@
   "item.twohearts.hot_cocoa": "Горячее какао",
   "effect.twohearts.warmth": "Тепло рядом",
   "category.twohearts": "Два сердца",
-  "key.twohearts.menu": "Маленькие моменты",
   "key.twohearts.accept": "Принять приглашение",
-  "key.twohearts.decline": "Отклонить приглашение"
+  "key.twohearts.decline": "Отклонить приглашение",
+  "block.twohearts.garland_needles": "Хвоя с гирляндой",
+  "block.twohearts.festive_star": "Звезда на ёлку",
+  "block.twohearts.red_gift": "Красный подарок",
+  "block.twohearts.blue_gift": "Синий подарок",
+  "block.twohearts.green_gift": "Зелёный подарок",
+  "block.twohearts.candy_cane_block": "Блок сладкой трости",
+  "block.twohearts.festive_lamp": "Праздничный фонарь",
+  "itemGroup.twohearts.new_year": "Новый год ❤",
+  "key.twohearts.wheel": "Круговое меню"
 }

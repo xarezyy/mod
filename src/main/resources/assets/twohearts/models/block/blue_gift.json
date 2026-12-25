@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "twohearts:block/blue_gift_side",
+    "top": "twohearts:block/blue_gift_top",
+    "bottom": "twohearts:block/blue_gift_top"
+  }
+}

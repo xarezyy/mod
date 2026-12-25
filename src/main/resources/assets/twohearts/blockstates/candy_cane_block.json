@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "twohearts:block/candy_cane_block"
+    },
+    "axis=z": {
+      "model": "twohearts:block/candy_cane_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "twohearts:block/candy_cane_block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
